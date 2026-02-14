@@ -3,39 +3,46 @@ package com.example.campuspulse.model;
 import jakarta.persistence.*;
 
 /**
- * Represents a university department (e.g., CSE, Mechanical, ECE).
- * Each department has a unique code (bcs, bme, bec) and full name.
+ * Represents a School/Department at SMVDU.
+ * Examples: School of CSE, School of Physics, School of Business
  */
 @Entity
-@Table(name = "departments")
-public class Department {
+@Table(name = "schools")
+public class School {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
     /**
-     * Short code: bcs, bec, bme, bce, etc.
-     * Used in student emails: 23bcs060
+     * School code: CSE, ECE, PHYSICS, BUSINESS, etc.
      */
-    @Column(unique = true, nullable = false, length = 10)
+    @Column(unique = true, nullable = false, length = 20)
     private String code;
 
     /**
-     * Full name: Computer Science & Engineering
+     * Full name: School of Computer Science & Engineering
      */
     @Column(nullable = false, length = 200)
     private String name;
+
+    /**
+     * Which faculty does this school belong to?
+     * Examples: Engineering, Sciences, Management, Humanities
+     */
+    @Column(nullable = false, length = 100)
+    private String faculty;
 
     // ==========================================
     // CONSTRUCTORS
     // ==========================================
 
-    public Department() {}
+    public School() {}
 
-    public Department(String code, String name) {
+    public School(String code, String name, String faculty) {
         this.code = code;
         this.name = name;
+        this.faculty = faculty;
     }
 
     // ==========================================
@@ -66,12 +73,11 @@ public class Department {
         this.name = name;
     }
 
-    @Override
-    public String toString() {
-        return "Department{" +
-                "id=" + id +
-                ", code='" + code + '\'' +
-                ", name='" + name + '\'' +
-                '}';
+    public String getFaculty() {
+        return faculty;
+    }
+
+    public void setFaculty(String faculty) {
+        this.faculty = faculty;
     }
 }

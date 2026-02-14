@@ -16,10 +16,10 @@ public interface ProgramRepository extends JpaRepository<Program, Long> {
     Optional<Program> findByCode(String code);
 
     /**
-     * Find all programs in a department.
+     * Find all programs in a school.
      *
      * Spring generates:
-     * SELECT * FROM programs WHERE department_id = ?
+     * SELECT * FROM programs WHERE school_id = ?
      */
-    List<Program> findByDepartmentId(Long departmentId);
+    List<Program> findBySchoolId(Long schoolId);
 }

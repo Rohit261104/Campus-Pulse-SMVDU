@@ -15,51 +15,67 @@ public class Program {
     private Long id;
 
     /**
-     * Program code: btech, mtech, bca, mca, integrated
+     * Program code: bcs, bec, bba, ibb, etc.
      */
     @Column(unique = true, nullable = false, length = 20)
     private String code;
 
     /**
-     * Full name: Bachelor of Technology
+     * Full name: BTech Computer Science
      */
     @Column(nullable = false, length = 200)
     private String name;
 
     /**
-     * Which department does this program belong to?
      *
-     * @ManyToOne means: Many programs can belong to one department
-     * Example: BTech CSE, MTech CSE both belong to CSE department
+     * @ManyToOne means: Many programs can belong to one school
+     * Example: BTech CSE, MTech CSE both belong to CSE school
+     */
+    /**
+     * Which school does this program belong to?
      */
     @ManyToOne
-    @JoinColumn(name = "department_id", nullable = false)
-    private Department department;
+    @JoinColumn(name = "school_id", nullable = false)
+    private School school;
 
     /**
-     * Program type: UG, PG, INTEGRATED, DIPLOMA
+     * Program type: UG, PG, INTEGRATED
      */
     @Column(nullable = false, length = 20)
     private String programType;
 
     /**
-     * Duration in years: 3, 4, 5
+     * Duration in years: 2, 3, 4, 5
      */
     @Column(nullable = false)
     private Integer durationYears;
 
     /**
-     * Does this program allow early exit?
-     * Example: 5-year integrated program allows exit after 3 years
+     * Can students exit early from integrated programs?
+     * Example: 5-year Integrated BSc-MSc → exit after 3 with BSc
      */
     @Column(nullable = false)
     private Boolean hasEarlyExit = false;
 
     /**
      * If hasEarlyExit = true, at which year can student exit?
-     * Example: 3 (exit after 3rd year with BTech degree)
+     * Example: 3 (exit after 3rd year with Integrated programs' degree)
      */
     private Integer earlyExitYear;
+
+    /**
+     * Available from which entry year onwards?
+     * Example: bbb (4-year BBA) only available from 2024 onwards
+     * NULL = available for all years
+     */
+    private Integer availableFromYear;
+
+    /**
+     * Program available until which year?
+     * NULL = still available
+     * 2023 = last batch was 2023, not available for 24 onwards
+     */
+    private Integer availableUntilYear;
 
     // ==========================================
     // CONSTRUCTORS
@@ -67,11 +83,11 @@ public class Program {
 
     public Program() {}
 
-    public Program(String code, String name, Department department,
+    public Program(String code, String name, School school,
                    String programType, Integer durationYears) {
         this.code = code;
         this.name = name;
-        this.department = department;
+        this.school = school;
         this.programType = programType;
         this.durationYears = durationYears;
         this.hasEarlyExit = false;
@@ -105,12 +121,12 @@ public class Program {
         this.name = name;
     }
 
-    public Department getDepartment() {
-        return department;
+    public School getSchool() {
+        return school;
     }
 
-    public void setDepartment(Department department) {
-        this.department = department;
+    public void setSchool(School school) {
+        this.school = school;
     }
 
     public String getProgramType() {
@@ -143,5 +159,18 @@ public class Program {
 
     public void setEarlyExitYear(Integer earlyExitYear) {
         this.earlyExitYear = earlyExitYear;
+    }
+
+    public Integer getAvailableFromYear() {
+        return availableFromYear;
+    }
+
+    public void setAvailableFromYear(Integer availableFromYear) {
+        this.availableFromYear = availableFromYear;
+    }
+
+    public Integer getAvailableUntilYear() { return availableUntilYear; }
+    public void setAvailableUntilYear(Integer availableUntilYear) {
+        this.availableUntilYear = availableUntilYear;
     }
 }

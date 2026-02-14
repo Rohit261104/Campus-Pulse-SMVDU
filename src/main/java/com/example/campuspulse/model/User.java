@@ -78,13 +78,20 @@ public class User {
     @JoinColumn(name = "program_id")
     private Program program;
 
+//    /**
+//     * Which department does this student belong to?
+//     * Links to departments table.
+//     */
+//    @ManyToOne
+//    @JoinColumn(name = "department_id")
+//    private Department department;
+
     /**
-     * Which department does this student belong to?
-     * Links to departments table.
+     * Changed from Department to School
      */
     @ManyToOne
-    @JoinColumn(name = "department_id")
-    private Department department;
+    @JoinColumn(name = "school_id")
+    private School school;
 
     /**
      * Current year of study (computed).
@@ -98,6 +105,13 @@ public class User {
      */
     @Column(name = "alumni", nullable = false)
     private Boolean isAlumni = false;
+
+    /**
+     * For integrated programs: did student opt for early exit?
+     * Example: 5-year Integrated → exit after 3 years
+     */
+    @Column(nullable = false)
+    private Boolean optedEarlyExit = false;
 
     // ==========================================
     // CONSTRUCTORS
@@ -115,6 +129,8 @@ public class User {
         this.role = role;
         this.createdAt = LocalDateTime.now();
         this.enabled = true;
+        this.isAlumni = false;
+        this.optedEarlyExit = false;
     }
 
     // ==========================================
@@ -192,12 +208,12 @@ public class User {
         this.program = program;
     }
 
-    public Department getDepartment() {
-        return department;
+    public School getSchool() {
+        return school;
     }
 
-    public void setDepartment(Department department) {
-        this.department = department;
+    public void setSchool(School school) {
+        this.school = school;
     }
 
     public Integer getCurrentYear() {
@@ -214,6 +230,14 @@ public class User {
 
     public void setIsAlumni(Boolean isAlumni) {
         this.isAlumni = isAlumni;
+    }
+
+    public Boolean getOptedEarlyExit() {
+        return optedEarlyExit;
+    }
+
+    public void setOptedEarlyExit(Boolean optedEarlyExit) {
+        this.optedEarlyExit = optedEarlyExit;
     }
 }
 

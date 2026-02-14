@@ -1,102 +1,343 @@
 package com.example.campuspulse.config;
 
-import com.example.campuspulse.model.Department;
+import com.example.campuspulse.model.School;
 import com.example.campuspulse.model.Program;
-import com.example.campuspulse.repository.DepartmentRepository;
+import com.example.campuspulse.repository.SchoolRepository;
 import com.example.campuspulse.repository.ProgramRepository;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
-/**
- * Loads initial data into the database on startup.
- * Only runs if tables are empty (won't duplicate data).
- */
 @Configuration
 public class DataLoader {
 
     @Bean
-    CommandLineRunner loadDepartmentsAndPrograms(
-            DepartmentRepository departmentRepository,
+    CommandLineRunner loadSchoolsAndPrograms(
+            SchoolRepository schoolRepository,
             ProgramRepository programRepository) {
 
         return args -> {
-            // Only load if database is empty
-            if (departmentRepository.count() > 0) {
-                System.out.println("✅ Departments already loaded");
+            if (schoolRepository.count() > 0) {
+                System.out.println("✅ Schools and programs already loaded");
                 return;
             }
 
-            System.out.println("📚 Loading departments and programs...");
+            System.out.println("📚 Loading SMVDU schools and programs...");
 
             // ==========================================
-            // CREATE DEPARTMENTS
+            // CREATE SCHOOLS
             // ==========================================
 
-            Department cse = departmentRepository.save(
-                    new Department("bcs", "Computer Science & Engineering")
+            // Faculty of Engineering
+            School cse = schoolRepository.save(
+                    new School("CSE", "School of Computer Science & Engineering", "Engineering")
+            );
+            School ece = schoolRepository.save(
+                    new School("ECE", "School of Electronics & Communication Engineering", "Engineering")
+            );
+            School mech = schoolRepository.save(
+                    new School("MECH", "School of Mechanical Engineering", "Engineering")
+            );
+            School civil = schoolRepository.save(
+                    new School("CIVIL", "School of Civil Engineering", "Engineering")
+            );
+            School ee = schoolRepository.save(
+                    new School("EE", "School of Electrical Engineering", "Engineering")
+            );
+            School energy = schoolRepository.save(
+                    new School("ENERGY", "School of Energy Management", "Engineering")
+            );
+            School arch = schoolRepository.save(
+                    new School("ARCH", "School of Architecture & Landscape Design", "Engineering")
             );
 
-            Department ece = departmentRepository.save(
-                    new Department("bec", "Electronics & Communication Engineering")
+            // Faculty of Sciences
+            School physics = schoolRepository.save(
+                    new School("PHYSICS", "School of Physics", "Sciences")
+            );
+            School math = schoolRepository.save(
+                    new School("MATH", "School of Mathematics", "Sciences")
+            );
+            School biotech = schoolRepository.save(
+                    new School("BIOTECH", "School of Biotechnology", "Sciences")
             );
 
-            Department mech = departmentRepository.save(
-                    new Department("bme", "Mechanical Engineering")
+            // Faculty of Management
+            School business = schoolRepository.save(
+                    new School("BUSINESS", "School of Business", "Management")
+            );
+            School econ = schoolRepository.save(
+                    new School("ECON", "School of Economics", "Management")
             );
 
-            Department civil = departmentRepository.save(
-                    new Department("bce", "Civil Engineering")
+            // Faculty of Humanities
+            School phil = schoolRepository.save(
+                    new School("PHIL", "School of Philosophy & Culture", "Humanities")
+            );
+            School lang = schoolRepository.save(
+                    new School("LANG", "School of Languages & Literature", "Humanities")
             );
 
-            Department biotech = departmentRepository.save(
-                    new Department("bbo", "Biotechnology")
+            // Other
+            School design = schoolRepository.save(
+                    new School("DESIGN", "School of Design", "Other")
+            );
+            School nursing = schoolRepository.save(
+                    new School("NURSING", "SMVD College of Nursing", "Other")
             );
 
-            Department electrical = departmentRepository.save(
-                    new Department("bee", "Electrical Engineering")
-            );
-
-            Department mathComputing = departmentRepository.save(
-                    new Department("bcm", "Mathematics & Computing")
-            );
-
-            System.out.println("✅ Created " + departmentRepository.count() + " departments");
+            System.out.println("✅ Created " + schoolRepository.count() + " schools");
 
             // ==========================================
             // CREATE PROGRAMS
             // ==========================================
 
-            // BTech programs (4 years)
+            // -------------------------------------
+            // 4-YEAR BTECH - OLD SYSTEM (21-25)
+            // -------------------------------------
+
             programRepository.save(new Program(
-                    "btech", "Bachelor of Technology", cse, "UG", 4
+                    "bcs", "BTech Computer Science & Engineering", cse, "UG", 4
             ));
 
-            // MTech programs (2 years)
             programRepository.save(new Program(
-                    "mtech", "Master of Technology", cse, "PG", 2
+                    "bec", "BTech Electronics & Communication Engineering", ece, "UG", 4
             ));
 
-            // BCA (3 years)
             programRepository.save(new Program(
-                    "bca", "Bachelor of Computer Applications", cse, "UG", 3
+                    "bee", "BTech Electrical Engineering", ee, "UG", 4
             ));
 
-            // MCA (2 years)
             programRepository.save(new Program(
-                    "mca", "Master of Computer Applications", cse, "PG", 2
+                    "bme", "BTech Mechanical Engineering", mech, "UG", 4
             ));
 
-            // Integrated MTech (5 years, can exit after 3)
-            Program integrated = new Program(
-                    "integrated", "Integrated MTech", cse, "INTEGRATED", 5
+            programRepository.save(new Program(
+                    "bce", "BTech Civil Engineering", civil, "UG", 4
+            ));
+
+            // -------------------------------------
+            // 4-YEAR BTECH - NEW (24-25 only)
+            // -------------------------------------
+
+            // BTech Mathematics & Computing (started 2024)
+            Program bcm = new Program(
+                    "bcm", "BTech Mathematics & Computing", cse, "UG", 4
             );
-            integrated.setHasEarlyExit(true);
-            integrated.setEarlyExitYear(3);
-            programRepository.save(integrated);
+            bcm.setAvailableFromYear(2024);
+            programRepository.save(bcm);
+
+            // BTech Biotechnology (started 2024)
+            Program bib = new Program(
+                    "bib", "BTech Biotechnology", biotech, "UG", 4
+            );
+            bib.setAvailableFromYear(2024);
+            programRepository.save(bib);
+
+            // -------------------------------------
+            // 5-YEAR PROGRAMS - ALL YEARS
+            // -------------------------------------
+
+            // B.Arch (available for all years)
+            programRepository.save(new Program(
+                    "bar", "Bachelor of Architecture", arch, "UG", 5
+            ));
+
+            // -------------------------------------
+            // 5-YEAR PROGRAMS - NEW (24-25 only)
+            // -------------------------------------
+
+            // B.Design (started 2024)
+            Program bbd = new Program(
+                    "bbd", "Bachelor of Design", design, "UG", 5
+            );
+            bbd.setAvailableFromYear(2024);
+            programRepository.save(bbd);
+
+            // -------------------------------------
+            // 5-YEAR INTEGRATED - OLD (21-23 only)
+            // Last batch: 2023, not available from 2024
+            // -------------------------------------
+
+            Program ibb = new Program(
+                    "ibb", "Integrated BBA-MBA", business, "INTEGRATED", 5
+            );
+            ibb.setHasEarlyExit(true);
+            ibb.setEarlyExitYear(3);
+            ibb.setAvailableUntilYear(2023);  // Last batch 2023
+            programRepository.save(ibb);
+
+            Program ibe = new Program(
+                    "ibe", "Integrated BA-MA English", lang, "INTEGRATED", 5
+            );
+            ibe.setHasEarlyExit(true);
+            ibe.setEarlyExitYear(3);
+            ibe.setAvailableUntilYear(2023);
+            programRepository.save(ibe);
+
+            Program ibp = new Program(
+                    "ibp", "Integrated BA-MA Philosophy", phil, "INTEGRATED", 5
+            );
+            ibp.setHasEarlyExit(true);
+            ibp.setEarlyExitYear(3);
+            ibp.setAvailableUntilYear(2023);
+            programRepository.save(ibp);
+
+            Program ibo = new Program(
+                    "ibo", "Integrated BSc-MSc Biotechnology", biotech, "INTEGRATED", 5
+            );
+            ibo.setHasEarlyExit(true);
+            ibo.setEarlyExitYear(3);
+            ibo.setAvailableUntilYear(2023);
+            programRepository.save(ibo);
+
+            Program iby = new Program(
+                    "iby", "Integrated BSc-MSc Physics", physics, "INTEGRATED", 5
+            );
+            iby.setHasEarlyExit(true);
+            iby.setEarlyExitYear(3);
+            iby.setAvailableUntilYear(2023);
+            programRepository.save(iby);
+
+            Program ibm = new Program(
+                    "ibm", "Integrated BSc-MSc Mathematics", math, "INTEGRATED", 5
+            );
+            ibm.setHasEarlyExit(true);
+            ibm.setEarlyExitYear(3);
+            ibm.setAvailableUntilYear(2023);
+            programRepository.save(ibm);
+
+            Program iba = new Program(
+                    "iba", "Integrated BA-MA Economics", econ, "INTEGRATED", 5
+            );
+            iba.setHasEarlyExit(true);
+            iba.setEarlyExitYear(3);
+            iba.setAvailableUntilYear(2023);
+            programRepository.save(iba);
+
+            // -------------------------------------
+            // 4-YEAR FYUP - NEW (24-25 only)
+            // -------------------------------------
+
+            Program bbb = new Program(
+                    "bbb", "BBA (4-year FYUP)", business, "UG", 4
+            );
+            bbb.setAvailableFromYear(2024);
+            programRepository.save(bbb);
+
+            Program bba = new Program(
+                    "bba", "BA Economics (4-year FYUP)", econ, "UG", 4
+            );
+            bba.setAvailableFromYear(2024);
+            programRepository.save(bba);
+
+            Program bbe = new Program(
+                    "bbe", "BA English (4-year FYUP)", lang, "UG", 4
+            );
+            bbe.setAvailableFromYear(2024);
+            programRepository.save(bbe);
+
+            Program bbo = new Program(
+                    "bbo", "BSc Biotechnology (4-year FYUP)", biotech, "UG", 4
+            );
+            bbo.setAvailableFromYear(2024);
+            programRepository.save(bbo);
+
+            Program bby = new Program(
+                    "bby", "BSc Physics (4-year FYUP)", physics, "UG", 4
+            );
+            bby.setAvailableFromYear(2024);
+            programRepository.save(bby);
+
+            Program bbm = new Program(
+                    "bbm", "BSc Mathematics (4-year FYUP)", math, "UG", 4
+            );
+            bbm.setAvailableFromYear(2024);
+            programRepository.save(bbm);
+
+            // -------------------------------------
+            // 4-YEAR OTHER - NEW (24-25 only)
+            // -------------------------------------
+
+            Program bdd = new Program(
+                    "bdd", "Design Your Degree", design, "UG", 4
+            );
+            bdd.setAvailableFromYear(2024);
+            programRepository.save(bdd);
+
+            // -------------------------------------
+            // 3-YEAR PROGRAMS - ALL YEARS
+            // -------------------------------------
+
+            programRepository.save(new Program(
+                    "bns", "BSc Nursing", nursing, "UG", 3
+            ));
+
+            // -------------------------------------
+            // 2-YEAR PG PROGRAMS - ALL YEARS
+            // -------------------------------------
+
+            programRepository.save(new Program(
+                    "mmb", "Master of Business Administration", business, "PG", 2
+            ));
+
+            programRepository.save(new Program(
+                    "men", "MA English", lang, "PG", 2
+            ));
+
+            programRepository.save(new Program(
+                    "mvs", "MA Sanskrit", lang, "PG", 2
+            ));
+
+            programRepository.save(new Program(
+                    "mmp", "MA Philosophy", phil, "PG", 2
+            ));
+
+            programRepository.save(new Program(
+                    "meo", "MA Economics", econ, "PG", 2
+            ));
+
+            programRepository.save(new Program(
+                    "mms", "MTech Computer Science & Engineering", cse, "PG", 2
+            ));
+
+            programRepository.save(new Program(
+                    "msm", "MTech Mechanical Engineering", mech, "PG", 2
+            ));
+
+            programRepository.save(new Program(
+                    "mmc", "MTech Electronics & Communication Engineering", ece, "PG", 2
+            ));
+
+            programRepository.save(new Program(
+                    "mes", "MTech Energy Management", energy, "PG", 2
+            ));
+
+            programRepository.save(new Program(
+                    "mpy", "MSc Physics", physics, "PG", 2
+            ));
+
+            programRepository.save(new Program(
+                    "mbt", "MSc Biotechnology", biotech, "PG", 2
+            ));
+
+            programRepository.save(new Program(
+                    "mmm", "MSc Mathematics", math, "PG", 2
+            ));
 
             System.out.println("✅ Created " + programRepository.count() + " programs");
-            System.out.println("🎉 Data loading complete!");
+            System.out.println("🎉 SMVDU data loading complete!");
+
+            // Print summary
+            System.out.println("\n📊 Program Summary:");
+            System.out.println("   - BTech (all years): 5 programs");
+            System.out.println("   - BTech (2024+): 2 programs");
+            System.out.println("   - Integrated (2021-2023): 7 programs");
+            System.out.println("   - FYUP (2024+): 6 programs");
+            System.out.println("   - 5-year programs: 2 programs");
+            System.out.println("   - 3-year programs: 1 program");
+            System.out.println("   - PG programs: 12 programs");
+            System.out.println("   - Total: " + programRepository.count() + " programs");
         };
     }
 }
