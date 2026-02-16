@@ -51,6 +51,36 @@ public class User {
     @Column(nullable = false)
     private Boolean enabled = true;
 
+    // ==========================================
+    // NEW FIELDS FOR ADMIN MANAGEMENT
+    // ==========================================
+
+    /**
+     * Must change password on next login?
+     * Set to true for:
+     * - Newly created accounts
+     * - Password reset by admin
+     */
+    @Column(nullable = false)
+    private Boolean mustChangePassword = true;
+
+    /**
+     * When was password last changed?
+     */
+    private LocalDateTime lastPasswordChange;
+
+    /**
+     * Soft delete: when was user deactivated?
+     * NULL = active, NOT NULL = disabled
+     */
+    private LocalDateTime deletedAt;
+
+    /**
+     * Who created this user? (admin user ID)
+     */
+    @Column(name = "created_by")
+    private Long createdBy;
+
 
     // ==========================================
     // NEW: STUDENT-SPECIFIC FIELDS
@@ -120,17 +150,45 @@ public class User {
     // Empty constructor - required by JPA
     public User() {
         this.createdAt = LocalDateTime.now();
+        this.enabled = true;
+        this.isAlumni = false;
+        this.optedEarlyExit = false;
+        this.mustChangePassword = true;
     }
 
     // Constructor with fields
     public User(String email, String password, UserRole role) {
+        this();
         this.email = email;
         this.password = password;
         this.role = role;
-        this.createdAt = LocalDateTime.now();
+    }
+
+    // ==========================================
+    // HELPER METHODS
+    // ==========================================
+
+    /**
+     * Check if user account is active (not soft deleted)
+     */
+    public boolean isActive() {
+        return enabled && deletedAt == null;
+    }
+
+    /**
+     * Soft delete this user
+     */
+    public void deactivate() {
+        this.enabled = false;
+        this.deletedAt = LocalDateTime.now();
+    }
+
+    /**
+     * Reactivate soft deleted user
+     */
+    public void reactivate() {
         this.enabled = true;
-        this.isAlumni = false;
-        this.optedEarlyExit = false;
+        this.deletedAt = null;
     }
 
     // ==========================================
@@ -181,6 +239,22 @@ public class User {
     public void setEnabled(Boolean enabled) {
         this.enabled = enabled;
     }
+
+    public Boolean getMustChangePassword() { return mustChangePassword; }
+    public void setMustChangePassword(Boolean mustChangePassword) {
+        this.mustChangePassword = mustChangePassword;
+    }
+
+    public LocalDateTime getLastPasswordChange() { return lastPasswordChange; }
+    public void setLastPasswordChange(LocalDateTime lastPasswordChange) {
+        this.lastPasswordChange = lastPasswordChange;
+    }
+
+    public LocalDateTime getDeletedAt() { return deletedAt; }
+    public void setDeletedAt(LocalDateTime deletedAt) { this.deletedAt = deletedAt; }
+
+    public Long getCreatedBy() { return createdBy; }
+    public void setCreatedBy(Long createdBy) { this.createdBy = createdBy; }
 
     // NEW GETTERS/SETTERS
 
