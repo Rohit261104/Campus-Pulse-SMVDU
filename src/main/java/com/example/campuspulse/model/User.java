@@ -2,7 +2,12 @@ package com.example.campuspulse.model;
 
 import jakarta.persistence.*;
 import java.time.LocalDateTime;
+import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 
+
+// Add this annotation just above @Entity
+@JsonInclude(JsonInclude.Include.NON_NULL)
 /**
  * This class represents a USER in our database.
  * Think of it as a blueprint for the "users" table.
@@ -10,6 +15,7 @@ import java.time.LocalDateTime;
  * @Entity tells Spring: "This is a database table"
  * @Table specifies the table name
  */
+
 @Entity
 @Table(name = "users")
 public class User {
@@ -24,6 +30,7 @@ public class User {
     private String email;
 
     // PASSWORD - stored as hash, never plain text
+    @JsonIgnore
     @Column(nullable = false)
     private String password;
 

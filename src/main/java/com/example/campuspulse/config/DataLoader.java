@@ -7,6 +7,10 @@ import com.example.campuspulse.repository.ProgramRepository;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import com.example.campuspulse.model.User;
+import com.example.campuspulse.model.UserRole;
+import com.example.campuspulse.repository.UserRepository;
+import org.springframework.security.crypto.password.PasswordEncoder;
 
 @Configuration
 public class DataLoader {
@@ -14,9 +18,41 @@ public class DataLoader {
     @Bean
     CommandLineRunner loadSchoolsAndPrograms(
             SchoolRepository schoolRepository,
-            ProgramRepository programRepository) {
+            ProgramRepository programRepository,
+            UserRepository userRepository,
+            PasswordEncoder passwordEncoder) {
+
+
 
         return args -> {
+
+            // ==========================================
+            // STEP 0: CREATE FIRST ADMIN IF FRESH SYSTEM
+            // ==========================================
+
+            if (userRepository.count() == 0) {
+                System.out.println("👑 Fresh system detected. Creating first admin...");
+
+                String adminEmail = "admin@smvdu.ac.in";
+                String defaultPassword = "admin"; // email prefix
+                String hashedPassword = passwordEncoder.encode(defaultPassword);
+
+                User firstAdmin = new User(adminEmail, hashedPassword, UserRole.SYSTEM_ADMIN);
+                firstAdmin.setMustChangePassword(true);
+
+                userRepository.save(firstAdmin);
+
+                System.out.println("✅ First admin created!");
+                System.out.println("   Email:    " + adminEmail);
+                System.out.println("   Password: " + defaultPassword);
+                System.out.println("   ⚠️  Login blocked until password is changed!");
+                System.out.println();
+            }
+
+            // ==========================================
+            // STEP 1: LOAD SCHOOLS AND PROGRAMS
+            // ==========================================
+
             if (schoolRepository.count() > 0) {
                 System.out.println("✅ Schools and programs already loaded");
                 return;

@@ -3,9 +3,12 @@ package com.example.campuspulse.service;
 import com.example.campuspulse.model.User;
 import com.example.campuspulse.model.UserRole;
 import com.example.campuspulse.repository.UserRepository;
+import com.example.campuspulse.util.PasswordValidator;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+
+import java.time.LocalDateTime;
 
 /**
  * This class contains all the BUSINESS LOGIC for user operations.
@@ -86,20 +89,27 @@ public class UserService {
         User user = userRepository.findByEmail(email)
                 .orElseThrow(() -> new RuntimeException("User not found"));
 
-        // Step 3: Check if enabled
-        if (!user.getEnabled()) {
-            throw new RuntimeException("Account is disabled");
+        // Step 3: Check if account is active (enabled AND not soft deleted)
+        if (!user.isActive()) {
+            throw new RuntimeException("Account is disabled or deactivated");
         }
 
         // Step 4: Verify password
         // passwordEncoder.matches() compares plain text with hash
         boolean passwordMatches = passwordEncoder.matches(password, user.getPassword());
-
         if (!passwordMatches) {
             throw new RuntimeException("Invalid password");
         }
 
-        // Step 5: Return user
+        // Step 5: NEW - Block login if must change password
+        if (user.getMustChangePassword()) {
+            throw new RuntimeException(
+                    "You must change your default password before logging in. " +
+                            "Use POST /api/auth/change-password with your default password."
+            );
+        }
+
+        // Step 6: Return user
         return user;
     }
 
@@ -122,11 +132,20 @@ public class UserService {
             throw new RuntimeException("Old password is incorrect");
         }
 
+        // NEW: Validate new password complexity
+        PasswordValidator.validate(newPassword);
+
         // Hash new password
         String hashedPassword = passwordEncoder.encode(newPassword);
 
         // Update
         user.setPassword(hashedPassword);
+
+        // NEW: Clear the forced change flag
+        user.setMustChangePassword(false);
+
+        // NEW: Track when password was changed
+        user.setLastPasswordChange(LocalDateTime.now());
 
         // Save
         userRepository.save(user);
