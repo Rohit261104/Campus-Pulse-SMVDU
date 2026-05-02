@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 HELP.md
 target/
 .mvn/wrapper/maven-wrapper.jar
@@ -15,19 +16,117 @@ target/
 
 ### IntelliJ IDEA ###
 .idea
+=======
+# ===============================
+# Build / Output
+# ===============================
+
+target/
+build/
+out/
+
+# Compiled files
+*.class
+*.jar
+*.war
+*.ear
+
+# ===============================
+# Logs
+# ===============================
+
+*.log
+logs/
+
+# ===============================
+# OS files
+# ===============================
+
+.DS_Store
+Thumbs.db
+
+# ===============================
+# IDE files
+# ===============================
+
+## IntelliJ
+.idea/
+>>>>>>> 94f84f9b91f9c68607feca2f88ce0ae000d1e082
 *.iws
 *.iml
 *.ipr
 
+<<<<<<< HEAD
 ### NetBeans ###
+=======
+## VS Code
+.vscode/
+
+## Eclipse / STS
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings/
+.springBeans
+.sts4-cache
+
+## NetBeans
+>>>>>>> 94f84f9b91f9c68607feca2f88ce0ae000d1e082
 /nbproject/private/
 /nbbuild/
 /dist/
 /nbdist/
 /.nb-gradle/
+<<<<<<< HEAD
 build/
 !**/src/main/**/build/
 !**/src/test/**/build/
 
 ### VS Code ###
 .vscode/
+=======
+
+# ===============================
+# Node / Frontend
+# ===============================
+
+node_modules/
+dist/
+coverage/
+.env
+.env.local
+.env.*.local
+
+# ===============================
+# Environment / Sensitive files
+# ===============================
+
+# Ignore real config (secrets, DB creds, etc.)
+application.properties
+application-*.properties
+
+# Allow example config
+!application-example.properties
+
+# ===============================
+# Maven
+# ===============================
+
+.mvn/wrapper/maven-wrapper.jar
+
+# ===============================
+# Misc
+# ===============================
+
+*.tmp
+*.swp
+*.swo
+
+# ===============================
+# Test outputs
+# ===============================
+
+/test-output/
+/surefire-reports/
+>>>>>>> 94f84f9b91f9c68607feca2f88ce0ae000d1e082
