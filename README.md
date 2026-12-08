@@ -246,6 +246,8 @@ docker compose up --build
 
 Open http://localhost:5173
 
+---
+
 ## Configuration
 
 Copy `application-example.properties` to `application.properties` and update the following:
