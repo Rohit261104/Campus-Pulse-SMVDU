@@ -21,6 +21,8 @@ services:
       SPRING_DATASOURCE_USERNAME: campuspulse
       SPRING_DATASOURCE_PASSWORD: ${DB_PASSWORD:-campuspulse}
       SPRING_JPA_SHOW_SQL: "false"
+      # for your own computer only; the live site gets its own secret
+      APP_JWT_SECRET: ${JWT_SECRET:-local-development-only-key-not-for-production}
       # ending year of the academic session (2026-27 -> 2027)
       APP_SESSION_CURRENT_YEAR: "2027"
     ports:

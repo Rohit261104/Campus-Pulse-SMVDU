@@ -4,6 +4,7 @@ import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.SignatureAlgorithm;
 import io.jsonwebtoken.security.Keys;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 import java.security.Key;
@@ -18,14 +19,15 @@ import java.util.function.Function;
 @Component
 public class JwtUtil {
 
-    // Secret key for signing tokens (in production, move to environment variable)
-    private static final String SECRET_KEY = "campuspulse_secret_key_2026_very_long_string_for_security_purposes_minimum_256_bits_required";
+    // Secret key for signing tokens, supplied by the APP_JWT_SECRET environment variable
+    @Value("${app.jwt.secret}")
+    private String secretKey;
 
     // Token validity: 24 hours
     private static final long JWT_TOKEN_VALIDITY = 24 * 60 * 60 * 1000;
 
     private Key getSigningKey() {
-        return Keys.hmacShaKeyFor(SECRET_KEY.getBytes());
+        return Keys.hmacShaKeyFor(secretKey.getBytes());
     }
 
     /**
