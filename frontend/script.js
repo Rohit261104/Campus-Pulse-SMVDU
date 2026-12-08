@@ -6,7 +6,7 @@
 // After deploying, replace the second address with your Render backend URL
 const API = ['localhost', '127.0.0.1'].includes(location.hostname)
   ? 'http://localhost:8080'
-  : 'https://YOUR-BACKEND.onrender.com';
+  : 'https://campuspulse-backend-88kv.onrender.com';
 
 // ═══ STATE ═══
 let token     = localStorage.getItem('cp_token') || null;
