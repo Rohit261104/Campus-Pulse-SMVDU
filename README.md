@@ -236,6 +236,16 @@ The frontend connects to `http://localhost:8080` by default.
 
 ---
 
+## Run with Docker
+
+Install Docker Desktop, then run this in the project folder:
+
+```bash
+docker compose up --build
+```
+
+Open http://localhost:5173
+
 ## Configuration
 
 Copy `application-example.properties` to `application.properties` and update the following:
