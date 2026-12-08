@@ -1,0 +1,43 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: campus_pulse
+      POSTGRES_USER: campuspulse
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-campuspulse}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U campuspulse -d campus_pulse"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+  backend:
+    build: ./backend
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/campus_pulse
+      SPRING_DATASOURCE_USERNAME: campuspulse
+      SPRING_DATASOURCE_PASSWORD: ${DB_PASSWORD:-campuspulse}
+      SPRING_JPA_SHOW_SQL: "false"
+      # ending year of the academic session (2026-27 -> 2027)
+      APP_SESSION_CURRENT_YEAR: "2027"
+    ports:
+      - "127.0.0.1:8080:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    ports:
+      # must stay 5173: SecurityConfig only allows CORS from this origin
+      - "127.0.0.1:5173:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  pgdata:
